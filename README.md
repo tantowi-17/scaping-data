@@ -1,156 +1,297 @@
-Live Chat Scraper + Analysis (Console Script)
+# 🚀 Live Chat Scraper + Sentiment Analysis
 
-Live Chat Scraper adalah script JavaScript yang dijalankan langsung di browser console untuk melakukan scraping chat secara real-time, dilengkapi dengan analisis kata, sentiment, crypto mention, trending topic, serta export data ke JSON / CSV.
+Script console browser untuk scraping dan analisis real-time chat dari website. Dilengkapi dengan analisis sentiment, word frequency, dan crypto mentions detection.
 
-⚠️ Script ini tidak membutuhkan library tambahan dan hanya menggunakan JavaScript bawaan browser.
+## 📋 Features
 
-⸻
+- ✅ **Real-time Scraping** - Otomatis ambil chat baru setiap 2 detik
+- ✅ **No Duplicate** - Sistem deteksi duplikat otomatis
+- ✅ **Sentiment Analysis** - Analisis mood positif/negatif dari chat
+- ✅ **Word Frequency** - Kata-kata yang paling sering muncul
+- ✅ **Crypto Mentions** - Deteksi token/coin yang disebutkan (DNT, BTC, ETH, dll)
+- ✅ **Trending Topics** - Deteksi hashtags dan mentions
+- ✅ **Export Data** - Export ke JSON/CSV
+- ✅ **Search Function** - Cari chat berdasarkan keyword
+- ✅ **Statistics** - User paling aktif, jumlah pesan, dll
 
-🚀 Fitur Utama
-	•	✅ Scraping live chat real-time
-	•	👤 Deteksi user & jumlah pesan
-	•	📊 Analisis kata terpopuler
-	•	💰 Deteksi token / crypto yang disebutkan
-	•	🎭 Analisis sentiment (Bullish / Bearish / Neutral)
-	•	🔥 Trending hashtag & mention
-	•	🔍 Search chat berdasarkan kata / username
-	•	💾 Export data ke JSON dan CSV
-	•	📈 Export hasil analisis
+## 🎯 Cara Penggunaan
 
-⸻
+### 1. Instalasi
 
-🧩 Cara Menggunakan
+1. Buka website yang ingin di-scrape
+2. Tekan **F12** untuk membuka Developer Console
+3. Copy & Paste script ke console
+4. Tekan Enter
 
-1️⃣ Buka Browser Console
-	•	Buka halaman website yang memiliki live chat
-	•	Tekan F12 atau Right Click → Inspect → Console
+### 2. Basic Commands
 
-2️⃣ Paste Script
+```javascript
+// Mulai scraping
+chatScraper.start()
 
-Salin seluruh kode Live Chat Scraper lalu paste ke Console, tekan Enter.
+// Stop scraping
+chatScraper.stop()
 
-Jika berhasil, akan muncul banner:
+// Lihat semua data
+chatScraper.getData()
 
-LIVE CHAT SCRAPER + ANALYSIS - v2.0
+// Lihat statistik
+chatScraper.getStats()
 
+// Hapus semua data
+chatScraper.clearData()
 
-⸻
+// Cari chat
+chatScraper.search("kata kunci")
+```
 
-▶️ Basic Commands
+### 3. Analysis Commands
 
-Command	Fungsi
-chatScraper.start()	Mulai scraping live chat
-chatScraper.stop()	Hentikan scraping
-chatScraper.getData()	Lihat semua data chat
-chatScraper.getStats()	Statistik chat & user
-chatScraper.clearData()	Hapus semua data
-chatScraper.search('kata')	Cari chat tertentu
+```javascript
+// Analisis lengkap (ALL-IN-ONE)
+chatScraper.fullAnalysis()
 
-Contoh:
+// Kata terpopuler (top 20, min 2 huruf, tanpa filter)
+chatScraper.getTopWords(20, 2, false)
 
-chatScraper.start();
+// Kata terpopuler (filter kata umum)
+chatScraper.getTopWords(20, 3, true)
 
+// Token/Coin yang disebutkan
+chatScraper.getCryptoMentions(15)
 
-⸻
+// Analisis sentiment
+chatScraper.analyzeSentiment()
 
-📊 Analysis Commands
+// Trending hashtags/mentions
+chatScraper.getTrendingTopics(10)
+```
 
-Command	Fungsi
-chatScraper.fullAnalysis()	Analisis lengkap
-chatScraper.getTopWords(20)	Kata terpopuler
-chatScraper.getCryptoMentions(15)	Deteksi token crypto
-chatScraper.analyzeSentiment()	Analisis sentiment
-chatScraper.getTrendingTopics(10)	Trending hashtag / mention
+### 4. Export Commands
 
-Contoh:
+```javascript
+// Export data mentah ke JSON
+chatScraper.exportJSON()
 
-chatScraper.analyzeSentiment();
+// Export data ke CSV
+chatScraper.exportCSV()
 
+// Export hasil analisis
+chatScraper.exportAnalysis()
+```
 
-⸻
+## 📊 Output Examples
 
-🎭 Sentiment Analysis
+### Top Words
+```
+┌─────────┬──────────┬───────┬────────────┐
+│ (index) │   word   │ count │ percentage │
+├─────────┼──────────┼───────┼────────────┤
+│    0    │  'dnt'   │  245  │  '24.5%'   │
+│    1    │  'gas'   │  156  │  '15.6%'   │
+│    2    │ 'mantap' │  123  │  '12.3%'   │
+│    3    │  'cuan'  │   98  │   '9.8%'   │
+└─────────┴──────────┴───────┴────────────┘
+```
 
-Script secara otomatis mendeteksi sentiment berdasarkan kata yang sering muncul:
+### Crypto Mentions
+```
+┌─────────┬────────┬───────┐
+│ (index) │ ticker │ count │
+├─────────┼────────┼───────┤
+│    0    │ 'DNT'  │  245  │
+│    1    │ 'GLCH' │  156  │
+│    2    │ 'BTC'  │   78  │
+└─────────┴────────┴───────┘
+```
 
-Positive (Bullish):
-	•	gas, pump, moon, cuan, profit, naik, bullish, mantap
+### Sentiment Analysis
+```
+🎭 SENTIMENT ANALYSIS:
+Overall Mood: 😊 POSITIVE (Bullish)
+Positive Keywords: 423 - 68.5%
+Negative Keywords: 195 - 31.5%
 
-Negative (Bearish):
-	•	dump, crash, turun, loss, rugi, merah, bearish
+Positive Words: gas, mantap, cuan, profit, naik, moon
+Negative Words: rugi, turun, zonk
+```
 
-Hasil:
-	•	Overall Mood
-	•	Persentase Positive vs Negative
+## ⚙️ Konfigurasi
 
-⸻
+```javascript
+// Ubah interval scraping (default: 2000ms)
+chatScraper.config.interval = 3000
 
-💾 Export Data
+// Ubah maksimal data yang disimpan (default: 1000)
+chatScraper.config.maxData = 5000
 
-Command	Output
-chatScraper.exportJSON()	File JSON chat
-chatScraper.exportCSV()	File CSV chat
-chatScraper.exportAnalysis()	JSON hasil analisis
+// Aktifkan auto export (default: false)
+chatScraper.config.autoExport = true
 
-Nama file otomatis:
+// Ubah interval auto export (default: 60000ms = 1 menit)
+chatScraper.config.exportInterval = 120000
+```
 
-chat_data_TIMESTAMP.json
-chat_data_TIMESTAMP.csv
-chat_analysis_TIMESTAMP.json
+## 📁 Data Structure
 
+### Chat Object
+```json
+{
+  "id": "CHAT-ID-62214795",
+  "row": "1",
+  "username": "user123",
+  "userLabel": "New Trader",
+  "userColor": "rgb(94, 94, 94)",
+  "message": "DNT gas mantap",
+  "timestamp": "2024-12-30T10:30:45.123Z",
+  "scraped": 1735557045123
+}
+```
 
-⸻
+### Analysis Output
+```json
+{
+  "stats": {
+    "totalMessages": 1000,
+    "uniqueUsers": 250
+  },
+  "topWords": [...],
+  "cryptoMentions": [...],
+  "sentiment": {
+    "overallMood": "😊 POSITIVE (Bullish)",
+    "positiveCount": 423,
+    "negativeCount": 195,
+    "positivePercentage": "68.5%"
+  },
+  "trending": [...]
+}
+```
 
-⚙️ Konfigurasi
+## 🔍 Use Cases
 
-Konfigurasi dapat diubah langsung di dalam script:
+### 1. Monitoring Chat Trading
+```javascript
+// Mulai monitoring
+chatScraper.start()
 
-const CONFIG = {
-  selector: '.livechat ul',
-  interval: 2000,
-  maxData: 1000,
-  autoExport: false,
-  exportInterval: 60000
-};
+// Setiap 5 menit, cek sentiment
+setInterval(() => {
+  const sentiment = chatScraper.analyzeSentiment()
+  console.log('Market Mood:', sentiment.overallMood)
+}, 300000)
+```
 
-Option	Deskripsi
-selector	Selector DOM chat
-interval	Interval scraping (ms)
-maxData	Maks data disimpan
-autoExport	Auto export JSON
-exportInterval	Interval auto export
+### 2. Mencari Token yang Sedang Trending
+```javascript
+chatScraper.start()
+// Tunggu 10 menit
+setTimeout(() => {
+  chatScraper.getCryptoMentions(20)
+}, 600000)
+```
 
+### 3. Export Data Harian
+```javascript
+chatScraper.config.autoExport = true
+chatScraper.config.exportInterval = 3600000 // 1 jam
+chatScraper.start()
+```
 
-⸻
+### 4. Monitor Kata Kunci Spesifik
+```javascript
+chatScraper.start()
 
-📌 Contoh Workflow Cepat
+// Cek setiap 1 menit
+setInterval(() => {
+  const results = chatScraper.search("pump")
+  if (results.length > 10) {
+    console.log('⚠️ Kata "pump" muncul', results.length, 'kali!')
+  }
+}, 60000)
+```
 
-chatScraper.start();
-// Tunggu beberapa menit
-chatScraper.fullAnalysis();
-chatScraper.exportCSV();
-chatScraper.stop();
+## 🛠️ Troubleshooting
 
+### Chat tidak ter-scrape
+```javascript
+// Cek apakah selector sudah benar
+console.log(document.querySelector('.livechat ul'))
 
-⸻
+// Jika null, ubah selector
+chatScraper.config.selector = 'selector-yang-benar'
+```
 
-⚠️ Catatan Penting
-	•	Script ini bergantung pada struktur HTML chat
-	•	Selector mungkin perlu disesuaikan tiap platform
-	•	Gunakan untuk keperluan analisis pribadi / riset
-	•	Hormati Terms of Service website terkait
+### Data tidak muncul
+```javascript
+// Cek jumlah data
+console.log(chatScraper.getData().length)
 
-⸻
+// Jika 0, pastikan scraper running
+console.log(chatScraper.isRunning())
+```
 
-📄 Lisensi
+### Duplikat data
+Script otomatis menghindari duplikat berdasarkan `data-id`. Jika masih ada duplikat, clear data dan restart:
+```javascript
+chatScraper.stop()
+chatScraper.clearData()
+chatScraper.start()
+```
 
-Bebas digunakan untuk personal, riset, dan edukasi.
+## 📝 Notes
 
-⸻
+- Data disimpan di memory browser, akan hilang jika tab ditutup
+- Export data secara berkala untuk backup
+- Scraping tidak melanggar ToS jika hanya untuk analisis pribadi
+- Gunakan interval yang wajar agar tidak membebani website
 
-✨ Author
+## 🔧 Advanced Usage
 
-Live Chat Scraper Console Script
-Versi: v2.0
+### Custom Sentiment Words
+```javascript
+// Tambah kata positif
+const myPositiveWords = ['lambo', 'rocket', 'ath']
 
-Happy Scraping 🚀📊
+// Tambah kata negatif  
+const myNegativeWords = ['scam', 'rug', 'dead']
+
+// Implementasi di analyzeSentiment()
+```
+
+### Filter Data by Time Range
+```javascript
+const last30Minutes = chatScraper.getData().filter(chat => {
+  const time = new Date(chat.timestamp).getTime()
+  const now = Date.now()
+  return (now - time) < 1800000 // 30 menit
+})
+console.log('Chat 30 menit terakhir:', last30Minutes.length)
+```
+
+### Get Active Hours
+```javascript
+const hourlyActivity = {}
+chatScraper.getData().forEach(chat => {
+  const hour = new Date(chat.timestamp).getHours()
+  hourlyActivity[hour] = (hourlyActivity[hour] || 0) + 1
+})
+console.table(hourlyActivity)
+```
+
+## 📜 License
+
+MIT License - Free to use
+
+## 👨‍💻 Author
+
+Created with ❤️ for crypto traders and data enthusiasts
+
+## 🤝 Contributing
+
+Feel free to fork, modify, and improve this script!
+
+---
+
+**Version:** 2.0  
+**Last Updated:** December 2024  
+**Status:** ✅ Production Ready
